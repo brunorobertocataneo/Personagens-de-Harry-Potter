@@ -1,16 +1,18 @@
+function normalizarPesquisa(texto) {
+    return texto.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
 function pesquisar() {
     // Seleciona a seção HTML onde os resultados serão exibidos
     let section = document.getElementById("resultados-pesquisa");
 
-    let campoPesquisa = document.getElementById("campo-pesquisa").value
+    let campoPesquisa = normalizarPesquisa(document.getElementById("campo-pesquisa").value)
 
     if (campoPesquisa == ""){
-        section.innerHTML = "<p>Nenhum resoltado encontrado</p>"
+        section.innerHTML = "<p>Nenhum resultado encontrado</p>"
         return
     }
 
-    campoPesquisa = campoPesquisa.toLowerCase()
-  
     // Inicializa uma string vazia para armazenar os resultados
     let resultados = "";
     let titulo = "";
@@ -18,8 +20,8 @@ function pesquisar() {
   
     // Itera sobre cada item de dado (assumindo que 'dados' é um array de objetos)
     for (let dado of dados) {
-        titulo = dado.titulo.toLowerCase()
-        descricao = dado.descricao.toLowerCase()
+        titulo = normalizarPesquisa(dado.titulo)
+        descricao = normalizarPesquisa(dado.descricao)
         if (titulo.includes(campoPesquisa) || descricao.includes(campoPesquisa)){
         // Cria o HTML para cada resultado, formatando com os dados do objeto
             resultados += `
